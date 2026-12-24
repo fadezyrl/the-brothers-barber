@@ -545,6 +545,8 @@ dialog button.c {
   }
 
   #hero > div:first-child {
+    align-self: stretch;
+    width: 100%;
     padding: 28px var(--g) 48px;
     margin-top: 0;
   }
@@ -614,7 +616,8 @@ dialog button.c {
     columns: 1;
   }
 
-  #book .grid > * {
+  #book .grid > div,
+  #book dl {
     grid-column: 1 / -1;
   }
 

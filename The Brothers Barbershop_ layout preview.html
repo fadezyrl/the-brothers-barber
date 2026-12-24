@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Brothers Barbershop: layout preview</title>
+<meta name="claude:search" content="Layout-first preview of a website for The Brothers Barbershop, a barber collective. It has an editorial single-page design with a haircut portfolio viewer and labelled placeholders for photos and business details.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#191A1B;--b:#F0EFEA;--s:#777A7B;--o:#913B40;--v:#C9C7C0;--g:clamp(20px,5vw,80px);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{background:var(--b);color:var(--c);font:400 16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--c);z-index:10}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(44px,8vw,120px)}h3{font-size:clamp(24px,3vw,38px)}
+a{color:inherit}:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+section,footer{padding:clamp(72px,11vw,160px) var(--g)}
+.dk{background:var(--c);color:var(--b)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--c);color:var(--b);display:flex;justify-content:space-between;align-items:center;padding:12px var(--g);height:64px}
+nav{display:flex;gap:28px;align-items:center;font-size:14px}nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--o);color:var(--b);padding:13px 24px;font-weight:600;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+#m{display:none;background:none;border:1px solid var(--s);color:var(--b);padding:8px 14px;font:inherit}
+.logo{border:1px dashed var(--s);padding:6px 14px;font-size:12px}
+.ph{position:relative;background:var(--s);color:var(--c);display:flex;align-items:flex-end;padding:14px;font:600 13px/1.4 Manrope,sans-serif;border:0;text-align:left;min-height:200px}
+.ph::after{content:"";position:absolute;inset:10px;border:1px dashed var(--c);opacity:.5;pointer-events:none}
+.ph span{background:var(--b);padding:4px 10px;position:relative}
+.part{height:2px;background:var(--o);width:38%;transform:rotate(-4deg);margin:32px 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+#hero{padding:0 0 0 var(--g);min-height:min(820px,88vh);display:grid;grid-template-columns:7fr 5fr;gap:0}
+#hero>div:first-child{align-self:end;padding-bottom:56px;position:relative;z-index:1}
+h1{font-size:clamp(56px,11vw,176px);margin-right:-12vw}
+h1 i{font-style:normal;display:block;overflow:hidden;padding-bottom:.04em}h1 i b{display:block;font-weight:600}
+#about .a{grid-column:1/6;min-height:520px}#about .t{grid-column:7/13}#about .b{grid-column:8/11;min-height:260px}
+.big{font:400 clamp(24px,3vw,40px)/1.3 Oswald,sans-serif;margin:32px 0}
+.row{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;align-items:center;border-top:1px solid var(--c);padding:28px 0}
+.row .ph{min-height:90px}.row:nth-child(3) .ph{min-height:170px}
+#work h2{margin-bottom:48px}
+#work .ph{cursor:zoom-in;transition:filter .3s}#work .ph:hover{filter:brightness(1.2)}
+.w1{grid-column:1/8;height:660px}.w2{grid-column:9/13;height:420px;align-self:end}.w3{grid-column:2/5;height:380px}.w4{grid-column:5/13;height:500px;margin-top:80px}
+.group{min-height:460px;margin:40px 0}
+.people{display:flex;flex-wrap:wrap;gap:0 56px}.people div{flex:1;min-width:180px;border-left:2px solid var(--o);padding-left:16px;margin-bottom:24px}
+#edu{background:var(--v)}#edu h2{font-size:clamp(56px,13vw,210px)}
+#edu dl{margin-top:40px}#edu dl div{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--c)}
+#edu dt{font:600 28px Oswald,sans-serif}
+#studio{padding:0;display:grid;grid-template-columns:2fr 1fr;gap:4px;background:var(--c)}
+#studio .ph:first-of-type{grid-row:span 2;min-height:720px}
+#studio h2{grid-column:1/-1;color:var(--b);padding:72px var(--g) 24px}
+#tools ul{list-style:none;columns:2;column-gap:64px;margin-top:40px}#tools li{break-inside:avoid;border-bottom:1px solid var(--s);padding:18px 0}
+#words{text-align:center}blockquote{font:400 clamp(32px,5vw,68px)/1.2 Oswald,sans-serif;max-width:18ch;margin:0 auto 24px}
+#book{background:var(--o);color:var(--b)}#book .grid>div{grid-column:1/7}#book dl{grid-column:8/13}
+#book dt{font-weight:600}#book dd{border-bottom:1px solid var(--v);padding-bottom:14px;margin-bottom:14px}
+#book .btn{background:var(--b);color:var(--c);margin-top:32px}
+footer{padding-block:64px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+dialog{margin:auto;width:min(900px,92vw);background:var(--c);color:var(--b);border:0;padding:16px}dialog::backdrop{background:#191A1Bee}
+dialog .ph{height:65vh;width:100%}dialog button.c{background:none;border:1px solid var(--s);color:var(--b);padding:8px 18px;margin:12px 8px 0 0;font:inherit;cursor:pointer}
+@media(max-width:760px){
+#m{display:block}header .logo{font-size:11px}
+nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--c);flex-direction:column;align-items:flex-start;padding:24px var(--g)}nav.open{display:flex}
+#hero{display:flex;flex-direction:column;padding:0}#hero>.ph{order:-1;min-height:52vh}#hero>div:first-child{padding:0 var(--g) 48px;margin-top:-34px}h1{margin:0}
+#about .grid>*{grid-column:1/-1!important;min-height:0}#about .a{min-height:380px!important}#about .b{display:none}
+.row{grid-template-columns:90px 1fr}.row>p{grid-column:2}
+.w1{grid-column:1/13;height:440px}.w2{grid-column:5/13;height:300px}.w3{grid-column:1/9;height:300px}.w4{grid-column:1/13;height:340px;margin:0}
+#edu dl div{grid-template-columns:1fr}#studio{grid-template-columns:1fr 1fr}#studio .ph:first-of-type{grid-column:1/-1;min-height:420px}
+#tools ul{columns:1}#book .grid>*{grid-column:1/-1!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#hero">Original logo goes here</a>
+<button id="m" aria-expanded="false">Menu</button>
+<nav><a href="#about">The Brotherhood</a><a href="#services">Services</a><a href="#work">The Work</a><a href="#team">Team</a><a href="#edu">Education</a><a class="btn" href="#book">Book appointment</a></nav>
+</header>
+<main>
+<section id="hero" class="dk">
+<div><h1><i><b>The</b></i><i><b>Brotherhood</b></i><i><b>of Barbering</b></i></h1><div class="part"></div><p style="max-width:36ch;margin-bottom:28px">A barber collective built on craft, character and shared learning.</p><a class="btn" href="#book">Book appointment</a></div>
+<div class="ph"><span>Hero photo: barber at work, portrait, 2000px or larger</span></div>
+</section>
+
+<section id="about"><div class="grid">
+<div class="ph a"><span>Team photo together</span></div>
+<div class="t"><h2>One chair each. One standard.</h2><p class="big">The story of how The Brothers came together, told in their own words.</p><p>Needed: founding story, philosophy and what “brothers” means to the team.</p><div class="part"></div></div>
+<div class="ph b"><span>Detail: hands and clippers</span></div>
+</div></section>
+
+<section id="services" style="padding-top:0"><h2 style="margin-bottom:40px">Signature services</h2>
+<div class="row"><div class="ph"><span>Cut</span></div><h3>Service name to confirm</h3><p>Price to confirm</p></div>
+<div class="row"><div class="ph"><span>Beard</span></div><h3>Service name to confirm</h3><p>Price to confirm</p></div>
+<div class="row"><div class="ph"><span>Signature</span></div><h3>Service name to confirm</h3><p>Price to confirm</p></div>
+</section>
+
+<section id="work" class="dk"><h2>The work</h2><div class="grid">
+<button class="ph w1"><span>Haircut 1: hero result</span></button><button class="ph w2"><span>Haircut 2: profile</span></button>
+<button class="ph w3"><span>Haircut 3: detail</span></button><button class="ph w4"><span>Haircut 4: wide</span></button>
+</div></section>
+
+<section id="team"><h2>Meet the Brothers</h2><div class="ph group"><span>Group portrait, landscape</span></div>
+<div class="people"><div><h3>Barber name</h3><p>Role to confirm</p></div><div><h3>Barber name</h3><p>Role to confirm</p></div><div><h3>Barber name</h3><p>Role to confirm</p></div></div></section>
+
+<section id="edu"><h2>Beyond the chair</h2>
+<div class="grid" style="margin-top:40px"><div class="ph" style="grid-column:3/13;min-height:420px"><span>Workshop photo</span></div></div>
+<dl><div><dt>Workshops</dt><dd>Format and frequency to be verified</dd></div><div><dt>Demonstrations</dt><dd>Events and topics to be verified</dd></div><div><dt>Training</dt><dd>Who it is for and how to enquire</dd></div></dl></section>
+
+<section id="studio"><h2>Inside the studio</h2><div class="ph"><span>Full interior</span></div><div class="ph"><span>Styling station</span></div><div class="ph"><span>Architectural detail</span></div></section>
+
+<section id="tools"><h2 style="font-size:clamp(36px,5vw,64px)">On the bench</h2><ul><li>Clipper model to confirm</li><li>Trimmer model to confirm</li><li>Shears to confirm</li><li>Styling product to confirm</li></ul></section>
+
+<section id="words" class="dk"><blockquote>A real client’s words will sit here.</blockquote><p style="color:var(--v)">Client name and source, shown only with a genuine review.</p></section>
+
+<section id="book"><div class="grid"><div><h2>Take a seat.</h2><p>Booking connects to WhatsApp or your booking system once confirmed.</p><a class="btn" href="https://www.instagram.com/thebrothers_v_barbershop/" target="_blank" rel="noopener">Visit us on Instagram</a></div>
+<dl><dt>Phone and WhatsApp</dt><dd>Number to confirm</dd><dt>Location</dt><dd>Address to confirm</dd><dt>Opening hours</dt><dd>Hours to confirm</dd></dl></div></section>
+</main>
+<footer class="dk"><span class="logo">Original logo goes here</span><span><a href="#work">The Work</a> &nbsp; <a href="#edu">Education</a> &nbsp; <a href="#book">Booking</a></span><span>© 2026 The Brothers Barbershop</span></footer>
+
+<dialog aria-label="Haircut viewer"><div class="ph"><span></span></div><button class="c" data-d="-1">Previous</button><button class="c" data-d="1">Next</button><button class="c" data-d="0">Close</button></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const nav=document.querySelector('nav'),m=document.getElementById('m');
+const menu=o=>{nav.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
+m.onclick=()=>menu(!nav.classList.contains('open'));
+nav.onclick=e=>{if(e.target.tagName==='A')menu(false)};
+const d=document.querySelector('dialog'),shots=[...document.querySelectorAll('#work .ph')];let i=0;
+const show=n=>{i=(n+shots.length)%shots.length;d.querySelector('span').textContent=shots[i].textContent};
+shots.forEach((s,n)=>s.onclick=()=>{show(n);d.showModal()});
+d.onclick=e=>{const v=e.target.dataset.d;if(v==='0'||e.target===d)d.close();else if(v)show(i+ +v)};
+d.onkeydown=e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+gsap.from('h1 b',{yPercent:105,duration:1,stagger:.1,ease:'power3.out'});
+gsap.from('#hero>.ph',{clipPath:'inset(0 0 100% 0)',duration:1.2,ease:'power3.inOut'});}
+</script>
+</body>
+</html>

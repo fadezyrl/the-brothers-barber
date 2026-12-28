@@ -1,30 +1,34 @@
+"use client";
+
 import HeroMotion from "@/components/HeroMotion";
-import Photo from "@/components/Photo";
-import { heroCopy } from "@/lib/content";
+import HeroVideo from "@/components/HeroVideo";
+import { useLanguage } from "@/components/LanguageProvider";
+import { heroPhoto, heroVideo, photos } from "@/lib/content";
 
 export default function Hero() {
+  const { copy } = useLanguage();
+
   return (
     <>
       <section id="hero" className="dk">
         <div>
           <h1>
-            {heroCopy.lines.map((line) => (
+            {copy.hero.lines.map((line) => (
               <i key={line}>
                 <b>{line}</b>
               </i>
             ))}
           </h1>
           <div className="part" />
-          <p className="lede">{heroCopy.lede}</p>
+          <p className="lede">{copy.hero.lede}</p>
           <a className="btn" href="#book">
-            Book appointment
+            {copy.bookAppointment}
           </a>
         </div>
-        <Photo
-          src={heroCopy.photo.src}
-          alt={heroCopy.photo.alt}
-          sizes="(max-width: 980px) 100vw, 42vw"
-          preload
+        <HeroVideo
+          src={heroVideo}
+          poster={photos[heroPhoto].src}
+          label={copy.hero.video}
         />
       </section>
       <HeroMotion />

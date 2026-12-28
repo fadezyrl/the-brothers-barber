@@ -1,11 +1,15 @@
-import { tools } from "@/lib/content";
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Tools() {
+  const { copy } = useLanguage();
+
   return (
     <section id="tools">
-      <h2>On the bench</h2>
+      <h2>{copy.toolsHeading}</h2>
       <ul>
-        {tools.map((item) => (
+        {copy.tools.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>

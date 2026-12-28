@@ -1,19 +1,24 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
 import Photo from "@/components/Photo";
-import { educationItems, educationPhoto } from "@/lib/content";
+import { educationPhoto, photos } from "@/lib/content";
 
 export default function Education() {
+  const { copy } = useLanguage();
+
   return (
     <section id="edu">
-      <h2>Beyond the chair</h2>
+      <h2>{copy.eduHeading}</h2>
       <div className="grid workshop">
         <Photo
-          src={educationPhoto.src}
-          alt={educationPhoto.alt}
+          src={photos[educationPhoto].src}
+          alt={copy.photos[educationPhoto]}
           sizes="(max-width: 980px) 100vw, 80vw"
         />
       </div>
       <dl>
-        {educationItems.map((item) => (
+        {copy.education.map((item) => (
           <div key={item.title}>
             <dt>{item.title}</dt>
             <dd>{item.detail}</dd>

@@ -1,11 +1,20 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
+import Logo from "@/components/Logo";
+
 export default function SiteFooter() {
+  const { copy } = useLanguage();
+
   return (
     <footer className="dk">
-      <span className="logo">Original logo goes here</span>
+      <a className="logo" href="#hero" aria-label="The Brothers Barbershop">
+        <Logo />
+      </a>
       <span className="foot-links">
-        <a href="#work">The Work</a>
-        <a href="#edu">Education</a>
-        <a href="#book">Booking</a>
+        <a href="#work">{copy.footerWork}</a>
+        <a href="#edu">{copy.footerEdu}</a>
+        <a href="#book">{copy.footerBook}</a>
       </span>
       <span>© 2026 The Brothers Barbershop</span>
     </footer>

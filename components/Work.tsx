@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { workShots } from "@/lib/content";
+import { useLanguage } from "@/components/LanguageProvider";
+import { photos, workShots } from "@/lib/content";
 
 export default function Work() {
+  const { copy } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
+  const activeShot = workShots[index];
 
   const show = (next: number) => {
     setIndex((next + workShots.length) % workShots.length);
@@ -22,19 +25,19 @@ export default function Work() {
   return (
     <>
       <section id="work" className="dk">
-        <h2>The work</h2>
+        <h2>{copy.workHeading}</h2>
         <div className="grid">
           {workShots.map((shot, shotIndex) => (
             <button
               className={`ph ${shot.className}`}
-              key={shot.src}
+              key={shot.photo}
               type="button"
-              aria-label={shot.alt}
+              aria-label={copy.photos[shot.photo]}
               onClick={() => openShot(shotIndex)}
             >
               <Image
-                src={shot.src}
-                alt={shot.alt}
+                src={photos[shot.photo].src}
+                alt={copy.photos[shot.photo]}
                 fill
                 sizes="(max-width: 760px) 100vw, (max-width: 980px) 50vw, 60vw"
               />
@@ -44,7 +47,7 @@ export default function Work() {
       </section>
       <dialog
         ref={dialogRef}
-        aria-label="Haircut viewer"
+        aria-label={copy.workViewer}
         onClick={(event) => {
           if (event.target === dialogRef.current) {
             close();
@@ -57,20 +60,20 @@ export default function Work() {
       >
         <div className="ph">
           <Image
-            src={workShots[index].src}
-            alt={workShots[index].alt}
+            src={photos[activeShot.photo].src}
+            alt={copy.photos[activeShot.photo]}
             fill
             sizes="92vw"
           />
         </div>
         <button className="c" type="button" onClick={() => show(index - 1)}>
-          Previous
+          {copy.previous}
         </button>
         <button className="c" type="button" onClick={() => show(index + 1)}>
-          Next
+          {copy.next}
         </button>
         <button className="c" type="button" onClick={close}>
-          Close
+          {copy.close}
         </button>
       </dialog>
     </>

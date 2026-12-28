@@ -1,28 +1,39 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
 import { bookingDetails, instagramUrl } from "@/lib/content";
 
 export default function Book() {
+  const { copy } = useLanguage();
+
   return (
     <section id="book">
       <div className="grid">
         <div>
-          <h2>Take a seat.</h2>
-          <p>
-            Booking connects to WhatsApp or your booking system once confirmed.
-          </p>
+          <h2>{copy.bookHeading}</h2>
+          <p>{copy.bookingCopy}</p>
           <a
             className="btn"
             href={instagramUrl}
             target="_blank"
             rel="noopener"
           >
-            Visit us on Instagram
+            {copy.instagramCta}
           </a>
         </div>
         <dl>
-          {bookingDetails.map((item) => (
-            <div key={item.label}>
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
+          {bookingDetails.map((item, index) => (
+            <div key={copy.bookingLabels[index]}>
+              <dt>{copy.bookingLabels[index]}</dt>
+              <dd>
+                {"href" in item ? (
+                  <a href={item.href}>{item.value}</a>
+                ) : "valueKey" in item ? (
+                  copy.bookingHours
+                ) : (
+                  item.value
+                )}
+              </dd>
             </div>
           ))}
         </dl>

@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Oswald } from "next/font/google";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
 const manrope = Manrope({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "600"],
   variable: "--font-manrope",
   display: "swap",
 });
 
 const oswald = Oswald({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "600"],
   variable: "--font-oswald",
   display: "swap",
@@ -19,7 +20,7 @@ const oswald = Oswald({
 export const metadata: Metadata = {
   title: "The Brothers Barbershop",
   description:
-    "The Brothers Barbershop is a barber collective. Haircut photos from the studio, with business details still to confirm.",
+    "The Brothers Barbershop je berberski kolektiv zasnovan na zanatu, karakteru i zajedničkom učenju.",
 };
 
 export const viewport: Viewport = {
@@ -31,8 +32,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${oswald.variable}`}>
-      <body>{children}</body>
+    <html lang="sr" className={`${manrope.variable} ${oswald.variable}`}>
+      <body>
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

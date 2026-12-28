@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
+import Logo from "@/components/Logo";
 import { navLinks } from "@/lib/content";
 
 const compactNavQuery = "(max-width: 980px)";
 
 export default function SiteHeader() {
+  const { copy } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -39,28 +42,35 @@ export default function SiteHeader() {
 
   return (
     <header>
-      <a className="logo" href="#hero" onClick={closeMenu}>
-        Original logo goes here
-      </a>
-      <button
-        id="m"
-        type="button"
-        aria-expanded={menuOpen}
-        aria-controls="site-nav"
-        onClick={() => setMenuOpen((open) => !open)}
+      <a
+        className="logo"
+        href="#hero"
+        aria-label="The Brothers Barbershop"
+        onClick={closeMenu}
       >
-        Menu
-      </button>
-      <nav id="site-nav" className={menuOpen ? "open" : undefined}>
-        {navLinks.map((link) => (
-          <a key={link.href} href={link.href} onClick={closeMenu}>
-            {link.label}
+        <Logo />
+      </a>
+      <div className="header-end">
+        <button
+          id="m"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {copy.menu}
+        </button>
+        <nav id="site-nav" className={menuOpen ? "open" : undefined}>
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} onClick={closeMenu}>
+              {copy.nav[link.key]}
+            </a>
+          ))}
+          <a className="btn" href="#book" onClick={closeMenu}>
+            {copy.bookAppointment}
           </a>
-        ))}
-        <a className="btn" href="#book" onClick={closeMenu}>
-          Book appointment
-        </a>
-      </nav>
+        </nav>
+      </div>
     </header>
   );
 }

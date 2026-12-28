@@ -1,6 +1,6 @@
 # The Brothers Barbershop
 
-Editorial single-page site for The Brothers Barbershop, a barber collective. Studio photos live in `public/assets`. Business details are still placeholders until they are confirmed.
+Editorial single-page site for The Brothers Barbershop, a barber collective in Bogatić, Serbia. The site is in Serbian. Studio photos live in `public/assets`. Team names, contact details, and starting prices live in `lib/content.ts`.
 
 ## Stack
 
@@ -35,9 +35,10 @@ The home page follows `The Brothers Barbershop_ layout preview.html`:
 - Sticky header with in-page navigation and a mobile menu
 - Hero, about, services, work gallery, team, education, studio, tools, quote, and booking
 - Haircut viewer dialog with previous/next
+- Client review carousel with previous/next on desktop and mobile
 - Instagram link for booking until WhatsApp or a booking system is confirmed
 
-Replace remaining placeholder prices, team names, and contact details in `lib/content.ts` when they are confirmed. Photo paths and alt text are also stored there.
+Photo paths, team names, and prices live in `lib/content.ts`. Serbian copy and alt text live in `lib/i18n.ts`.
 
 ## Environment
 

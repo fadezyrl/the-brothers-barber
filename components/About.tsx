@@ -1,26 +1,35 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
 import Photo from "@/components/Photo";
-import { aboutCopy } from "@/lib/content";
+import {
+  aboutDetailPhoto,
+  aboutTeamPhoto,
+  photos,
+} from "@/lib/content";
 
 export default function About() {
+  const { copy } = useLanguage();
+
   return (
     <section id="about">
       <div className="grid">
         <Photo
           className="a"
-          src={aboutCopy.teamPhoto.src}
-          alt={aboutCopy.teamPhoto.alt}
+          src={photos[aboutTeamPhoto].src}
+          alt={copy.photos[aboutTeamPhoto]}
           sizes="(max-width: 980px) 100vw, 42vw"
         />
         <div className="t">
-          <h2>{aboutCopy.heading}</h2>
-          <p className="big">{aboutCopy.lead}</p>
-          <p>{aboutCopy.needed}</p>
+          <h2>{copy.about.heading}</h2>
+          <p className="big">{copy.about.lead}</p>
+          <p>{copy.about.story}</p>
           <div className="part" />
         </div>
         <Photo
           className="b"
-          src={aboutCopy.detailPhoto.src}
-          alt={aboutCopy.detailPhoto.alt}
+          src={photos[aboutDetailPhoto].src}
+          alt={copy.photos[aboutDetailPhoto]}
           sizes="(max-width: 980px) 100vw, 25vw"
         />
       </div>

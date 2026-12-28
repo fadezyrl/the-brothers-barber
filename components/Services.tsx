@@ -1,18 +1,23 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
 import Photo from "@/components/Photo";
-import { services } from "@/lib/content";
+import { photos, services } from "@/lib/content";
 
 export default function Services() {
+  const { copy } = useLanguage();
+
   return (
     <section id="services">
-      <h2>Signature services</h2>
-      {services.map((service) => (
-        <div className="row" key={service.photo.src}>
+      <h2>{copy.servicesHeading}</h2>
+      {services.map((service, index) => (
+        <div className="row" key={service.photo}>
           <Photo
-            src={service.photo.src}
-            alt={service.photo.alt}
+            src={photos[service.photo].src}
+            alt={copy.photos[service.photo]}
             sizes="(max-width: 760px) 90px, 25vw"
           />
-          <h3>{service.name}</h3>
+          <h3>{copy.services[index]}</h3>
           <p>{service.price}</p>
         </div>
       ))}

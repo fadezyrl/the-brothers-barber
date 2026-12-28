@@ -1,13 +1,13 @@
 # The Brothers Barbershop
 
-Editorial single-page site for The Brothers Barbershop, a barber collective in Bogatić, Serbia. The site is in Serbian. Studio photos live in `public/assets`. Team names, contact details, and starting prices live in `lib/content.ts`.
+Editorial single-page site for The Brothers Barbershop, a professional barbershop in Smederevo, Serbia, working since 2004. The site is in Serbian.
 
 ## Stack
 
 - Next.js 16 (App Router)
 - React 19
 - TypeScript
-- GSAP for the hero intro
+- GSAP for the hero intro and scroll reveals
 - Manrope and Oswald via `next/font`
 
 ## Setup
@@ -30,15 +30,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Layout
 
-The home page follows `The Brothers Barbershop_ layout preview.html`:
+The home page section order is:
 
-- Sticky header with in-page navigation and a mobile menu
-- Hero, about, services, work gallery, team, education, studio, tools, quote, and booking
+- Header
+- Hero, Bratstvo, Radovi, Usluge, Tim, Studio, Edukacija, Nagrade i priznanja, Utisci, Zakazivanje
+- Footer
 - Haircut viewer dialog with previous/next
 - Client review carousel with previous/next on desktop and mobile
-- Instagram link for booking until WhatsApp or a booking system is confirmed
 
-Photo paths, team names, and prices live in `lib/content.ts`. Serbian copy and alt text live in `lib/i18n.ts`.
+Verified facts currently used on the site: establishment year 2004, Smederevo location, two-brother ownership, professional barbering, Look & Learn sessions, practical workshops, and Barber Flow Maribor.
+
+Placeholder content lives in `lib/content.ts` and `lib/i18n.ts`. Replace sample services, team names, awards, reviews, phone, opening hours, and `bookingAppUrl` when the client confirms those details. Studio videos live at `/assets/videos/interior.mp4` and `/assets/videos/studio.mp4`.
 
 ## Environment
 

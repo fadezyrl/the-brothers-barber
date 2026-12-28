@@ -1,10 +1,18 @@
 "use client";
 
 import { useLanguage } from "@/components/LanguageProvider";
-import { bookingDetails, instagramUrl } from "@/lib/content";
+import { getBookingLinkProps } from "@/lib/booking";
+import { bookingDetails } from "@/lib/content";
+
+const bookingValues = {
+  phone: "bookingPhone",
+  location: "bookingLocation",
+  hours: "bookingHours",
+} as const;
 
 export default function Book() {
   const { copy } = useLanguage();
+  const bookingLink = getBookingLinkProps();
 
   return (
     <section id="book">
@@ -12,28 +20,15 @@ export default function Book() {
         <div>
           <h2>{copy.bookHeading}</h2>
           <p>{copy.bookingCopy}</p>
-          <a
-            className="btn"
-            href={instagramUrl}
-            target="_blank"
-            rel="noopener"
-          >
-            {copy.instagramCta}
+          <a className="btn" {...bookingLink}>
+            {copy.bookingCta}
           </a>
         </div>
         <dl>
           {bookingDetails.map((item, index) => (
-            <div key={copy.bookingLabels[index]}>
+            <div key={item.valueKey}>
               <dt>{copy.bookingLabels[index]}</dt>
-              <dd>
-                {"href" in item ? (
-                  <a href={item.href}>{item.value}</a>
-                ) : "valueKey" in item ? (
-                  copy.bookingHours
-                ) : (
-                  item.value
-                )}
-              </dd>
+              <dd>{copy[bookingValues[item.valueKey]]}</dd>
             </div>
           ))}
         </dl>

@@ -16,81 +16,119 @@ const en = {
   bookAppointment: "Book appointment",
   nav: {
     about: "The Brotherhood",
-    services: "Services",
     work: "The Work",
+    services: "Services",
     team: "Team",
+    studio: "Studio",
     edu: "Education",
+    awards: "Awards",
+    words: "Reviews",
+    book: "Booking",
   },
   hero: {
     lines: ["The", "Brotherhood", "of Barbering"],
-    lede: "A barber collective built on craft, character and shared learning.",
+    year: "Since 2004",
+    lede: "Professional barbering and brotherhood. Two brothers, one studio in Smederevo.",
     video: "Barbers at work in the studio",
   },
   about: {
-    heading: "One chair each. One standard.",
-    lead: "Three barbers, one studio, and a shared rule: every cut leaves the chair finished.",
+    heading: "Two brothers. One studio.",
+    lead: "The Brothers is owned by two brothers and has worked as a professional barbershop since 2004.",
     story:
-      "The Brothers started as friends trading techniques after hours, then built a shop where craft, conversation, and teaching sit in the same room. We cut with patience, keep the same standard at every chair, and treat the shop like a place people want to come back to.",
+      "The shop is built on barbering craft, a shared standard at every chair, and the brotherhood that holds the studio together. The work is precise cutting, fades, beard work and finishing.",
   },
-  servicesHeading: "Signature services",
-  services: ["Classic cut", "Beard sculpt", "Cut and beard"],
+  servicesHeading: "Services",
+  services: [
+    {
+      name: "Classic cut",
+      duration: "45 min",
+      price: "from 800 RSD · placeholder",
+    },
+    {
+      name: "Beard sculpt",
+      duration: "30 min",
+      price: "from 400 RSD · placeholder",
+    },
+    {
+      name: "Cut and beard",
+      duration: "60 min",
+      price: "Price on request · placeholder",
+    },
+  ],
   workHeading: "The work",
   workViewer: "Haircut viewer",
   previous: "Previous",
   next: "Next",
   close: "Close",
-  teamHeading: "Meet the Brothers",
-  teamRoles: ["Lead barber", "Fade specialist", "Beard and finish"],
-  eduHeading: "Beyond the chair",
+  teamHeading: "The team",
+  teamMembers: [
+    { name: "Brother 1", role: "Owner · placeholder name" },
+    { name: "Brother 2", role: "Owner · placeholder name" },
+  ],
+  eduHeading: "Education",
+  educationVideo: "Education and workshop session in the studio",
   education: [
     {
-      title: "Workshops",
-      detail: "Monthly Saturday sessions, six seats, tools provided in the studio.",
-    },
-    {
-      title: "Demonstrations",
-      detail: "Live fade and beard demos on the first Friday of each month.",
-    },
-    {
-      title: "Training",
+      title: "Look & Learn",
       detail:
-        "For junior barbers. Enquire on Instagram or WhatsApp to join the next intake.",
+        "Observation sessions around live barbering work. Schedule and registration details will be added after confirmation.",
+    },
+    {
+      title: "Practical workshops",
+      detail:
+        "Hands-on barber workshops in the studio. Dates, prices and available seats are not published yet.",
+    },
+    {
+      title: "Barber Flow Maribor",
+      detail:
+        "Community gathering with the barber scene, including Barber Flow Maribor. Event dates and participation details remain placeholder until confirmed.",
     },
   ],
-  studioHeading: "Inside the studio",
-  toolsHeading: "On the bench",
-  tools: [
-    "Wahl Magic Clip clipper",
-    "BaBylissPRO FX trimmer",
-    "Yasaka 6-inch shears",
-    "Matte clay and sea-salt spray",
+  studioHeading: "Studio",
+  studioInteriorVideo: "Studio interior",
+  studioVideo: "The studio",
+  awardsHeading: "Awards & Recognition",
+  awards: [
+    {
+      title: "Placeholder award",
+      detail:
+        "This line is temporary. No competition result, year or title is presented as a confirmed achievement.",
+    },
+    {
+      title: "Placeholder recognition",
+      detail:
+        "Professional recognition will be listed here after the client confirms the actual awards.",
+    },
   ],
   testimonialsLabel: "Client reviews",
   testimonials: [
     {
       quote:
-        "Professional service, friendly staff. Quick and easy hair trimming. I recommend to check out this barber shop.",
-      source: "Aleksandar Marković",
-    },
-    {
-      quote: "The best salon in Mačva! All recommendations!",
-      source: "Predrag Gavric",
+        "Placeholder review. A verified client quote will replace this text.",
+      source: "Placeholder review · 01",
+      placeholder: true,
     },
     {
       quote:
-        "A few days ago I was in the salon, everything is top of the line, and I would give the biggest compliment to the hairdresser Mitra because the guy absolutely kills it with his cuts.",
-      source: "Slobodan Savić",
+        "Placeholder review. This carousel keeps its layout until real reviews are supplied.",
+      source: "Placeholder review · 02",
+      placeholder: true,
+    },
+    {
+      quote:
+        "Placeholder review. No rating or review count is shown as business fact.",
+      source: "Placeholder review · 03",
+      placeholder: true,
     },
   ],
   bookHeading: "Take a seat.",
   bookingCopy:
-    "Message us on WhatsApp or Instagram to book a chair. Walk-ins welcome when a seat is free.",
-  instagramCta: "Visit us on Instagram",
-  bookingLabels: ["Phone and WhatsApp", "Location", "Opening hours"],
-  bookingHours: "Mon–Sat, 7 am–10 pm. Sunday closed.",
-  footerWork: "The Work",
-  footerEdu: "Education",
-  footerBook: "Booking",
+    "Online booking will open in the salon application once the live URL is supplied. Until then, this button stays on this booking section.",
+  bookingCta: "Book appointment — temporary link",
+  bookingLabels: ["Phone", "Location", "Opening hours"],
+  bookingPhone: "Phone — placeholder",
+  bookingLocation: "Smederevo, Serbia",
+  bookingHours: "Opening hours — placeholder",
   photos: {
     fadeProfile: "Profile of a textured crop with a high fade",
     cropProfile: "Profile of a short textured crop in the studio",
@@ -105,6 +143,11 @@ const en = {
     studioInterior:
       "Studio interior with hexagon ceiling lights and styling chairs",
     curlyFade: "Curly textured top with a faded side",
+    aboutTeam:
+      "Three barbers standing in the studio, two holding certificates",
+    aboutStage: "Three barbers seated on stage at a Barber Flow event",
+    teamPortrait:
+      "Barber on stage holding a comb during a live demonstration",
   },
 } as const;
 
@@ -114,82 +157,119 @@ const sr = {
   bookAppointment: "Zakaži termin",
   nav: {
     about: "Bratstvo",
-    services: "Usluge",
     work: "Radovi",
+    services: "Usluge",
     team: "Tim",
+    studio: "Studio",
     edu: "Edukacija",
+    awards: "Nagrade",
+    words: "Utisci",
+    book: "Zakazivanje",
   },
   hero: {
     lines: ["Bratstvo", "berberskog", "zanata"],
-    lede: "Berberski kolektiv zasnovan na zanatu, karakteru i zajedničkom učenju.",
+    year: "Od 2004.",
+    lede: "Profesionalno berberstvo i bratstvo. Dva brata, jedan studio u Smederevu.",
     video: "Berberi na radu u studiju",
   },
   about: {
-    heading: "Jedna stolica. Jedan standard.",
-    lead: "Tri berbera, jedan studio i jedno pravilo: svako šišanje izlazi iz stolice završeno.",
+    heading: "Dva brata. Jedan studio.",
+    lead: "The Brothers vode dva brata, kao profesionalna berbernica, od 2004. godine.",
     story:
-      "Braća su počela kao prijatelji koji su posle posla razmenjivali tehnike, a zatim napravili salon gde zanat, razgovor i učenje stoje u istoj prostoriji. Šišamo strpljivo, držimo isti standard na svakoj stolici i salon vodimo kao mesto na koje ljudi žele da se vrate.",
+      "Salon stoji na berberskom zanatu, istom standardu na svakoj stolici i bratstvu koje drži studio. Rad je precizno šišanje, fade, brada i završnica.",
   },
-  servicesHeading: "Naše usluge",
-  services: ["Klasično šišanje", "Oblikovanje brade", "Šišanje i brada"],
+  servicesHeading: "Usluge",
+  services: [
+    {
+      name: "Klasično šišanje",
+      duration: "45 min",
+      price: "od 800 RSD · privremeno",
+    },
+    {
+      name: "Oblikovanje brade",
+      duration: "30 min",
+      price: "od 400 RSD · privremeno",
+    },
+    {
+      name: "Šišanje i brada",
+      duration: "60 min",
+      price: "Cena na upit · privremeno",
+    },
+  ],
   workHeading: "Radovi",
   workViewer: "Pregled frizura",
   previous: "Prethodna",
   next: "Sledeća",
   close: "Zatvori",
-  teamHeading: "Upoznajte braću",
-  teamRoles: ["Glavni berber", "Berber", "Berber"],
-  eduHeading: "Više od stolice",
+  teamHeading: "Tim",
+  teamMembers: [
+    { name: "Brat 1", role: "Vlasnik · privremeno ime" },
+    { name: "Brat 2", role: "Vlasnik · privremeno ime" },
+  ],
+  eduHeading: "Edukacija",
+  educationVideo: "Edukacija i radionica u studiju",
   education: [
     {
-      title: "Radionice",
+      title: "Look & Learn",
       detail:
-        "Mesečne subotnje sesije, šest mesta, alat obezbeđen u studiju.",
+        "Sesije posmatranja uz uživo berberski rad. Raspored i prijava biće dodati nakon potvrde.",
     },
     {
-      title: "Demonstracije",
-      detail: "Fade i brada uživo, prvog petka u mesecu.",
+      title: "Praktične radionice",
+      detail:
+        "Praktične berberske radionice u studiju. Datumi, cene i slobodna mesta još nisu objavljeni.",
     },
     {
-      title: "Obuka",
+      title: "Barber Flow Maribor",
       detail:
-        "Za mlađe berbere. Javite se na Instagram ili WhatsApp za sledeći upis.",
+        "Susreti sa berberskom zajednicom, uključujući Barber Flow Maribor. Datumi i detalji učešća ostaju privremeni dok se ne potvrde.",
     },
   ],
-  studioHeading: "Unutar studija",
-  toolsHeading: "Na pultu",
-  tools: [
-    "Wahl Magic Clip mašinica",
-    "BaBylissPRO FX trimer",
-    "Yasaka makaze od 6 inča",
-    "Mat glina i sprej sa morskom soli",
+  studioHeading: "Studio",
+  studioInteriorVideo: "Enterijer studija",
+  studioVideo: "Studio",
+  awardsHeading: "Nagrade i priznanja",
+  awards: [
+    {
+      title: "Privremena nagrada",
+      detail:
+        "Ovaj red je privremen. Nijedan rezultat takmičenja, godina ili naslov nije prikazan kao potvrđeno dostignuće.",
+    },
+    {
+      title: "Privremeno priznanje",
+      detail:
+        "Profesionalna priznanja biće navedena ovde nakon što klijent potvrdi stvarne nagrade.",
+    },
   ],
   testimonialsLabel: "Utisci klijenata",
   testimonials: [
     {
       quote:
-        "Profesionalna usluga, ljubazno osoblje. Brzo i lako šišanje. Preporučujem da posetite ovu berbernicu.",
-      source: "Aleksandar Marković",
-    },
-    {
-      quote: "Najbolji salon u Mačvi! Sve preporuke!",
-      source: "Predrag Gavric",
+        "Privremeni utisak. Potvrđeni citat klijenta zameniće ovaj tekst.",
+      source: "Privremeni utisak · 01",
+      placeholder: true,
     },
     {
       quote:
-        "Pre nekoliko dana bio sam u salonu, sve je vrhunsko, a najveću pohvalu dao bih frizeru Mitri jer momak ubija kako šiša.",
-      source: "Slobodan Savić",
+        "Privremeni utisak. Karusel zadržava raspored dok se ne dostave prave recenzije.",
+      source: "Privremeni utisak · 02",
+      placeholder: true,
+    },
+    {
+      quote:
+        "Privremeni utisak. Ocena i broj recenzija nisu prikazani kao poslovna činjenica.",
+      source: "Privremeni utisak · 03",
+      placeholder: true,
     },
   ],
   bookHeading: "Sedite.",
   bookingCopy:
-    "Pišite nam na WhatsApp ili Instagram da zakažete stolicu. Bez zakazivanja, ako je mesto slobodno.",
-  instagramCta: "Posetite nas na Instagramu",
-  bookingLabels: ["Telefon i WhatsApp", "Lokacija", "Radno vreme"],
-  bookingHours: "Pon–sub, 7–22. Nedelja zatvoreno.",
-  footerWork: "Radovi",
-  footerEdu: "Edukacija",
-  footerBook: "Zakazivanje",
+    "Online zakazivanje vodiće aplikacija salona kada stigne pravi URL. Dok tada, ovo dugme ostaje na ovoj sekciji za zakazivanje.",
+  bookingCta: "Zakaži termin — privremeni link",
+  bookingLabels: ["Telefon", "Lokacija", "Radno vreme"],
+  bookingPhone: "Telefon — privremeni podatak",
+  bookingLocation: "Smederevo, Srbija",
+  bookingHours: "Radno vreme — privremeni podatak",
   photos: {
     fadeProfile: "Profil teksturisanog crop-a sa visokim fade-om",
     cropProfile: "Profil kratkog teksturisanog crop-a u studiju",
@@ -204,6 +284,10 @@ const sr = {
     studioInterior:
       "Enterijer studija sa heksagonalnim svetlima i stolicama za stilizovanje",
     curlyFade: "Kovrdžavi teksturisani vrh sa fade stranom",
+    aboutTeam:
+      "Tri berbera u studiju, dvojica drže sertifikate",
+    aboutStage: "Tri berbera sede na bini na Barber Flow događaju",
+    teamPortrait: "Berber na bini drži češalj tokom live demonstracije",
   },
 } as const;
 

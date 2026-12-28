@@ -1,8 +1,8 @@
 "use client";
 
+import HeroVideo from "@/components/HeroVideo";
 import { useLanguage } from "@/components/LanguageProvider";
-import Photo from "@/components/Photo";
-import { educationPhoto, photos } from "@/lib/content";
+import { educationPhoto, educationVideo, photos } from "@/lib/content";
 
 export default function Education() {
   const { copy } = useLanguage();
@@ -11,10 +11,10 @@ export default function Education() {
     <section id="edu">
       <h2>{copy.eduHeading}</h2>
       <div className="grid workshop">
-        <Photo
-          src={photos[educationPhoto].src}
-          alt={copy.photos[educationPhoto]}
-          sizes="(max-width: 980px) 100vw, 80vw"
+        <HeroVideo
+          src={educationVideo}
+          poster={photos[educationPhoto].src}
+          label={copy.educationVideo}
         />
       </div>
       <dl>

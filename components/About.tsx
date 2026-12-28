@@ -4,7 +4,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import Photo from "@/components/Photo";
 import {
   aboutDetailPhoto,
-  aboutTeamPhoto,
+  aboutStudioPhoto,
   photos,
 } from "@/lib/content";
 
@@ -16,8 +16,8 @@ export default function About() {
       <div className="grid">
         <Photo
           className="a"
-          src={photos[aboutTeamPhoto].src}
-          alt={copy.photos[aboutTeamPhoto]}
+          src={photos[aboutStudioPhoto].src}
+          alt={copy.photos[aboutStudioPhoto]}
           sizes="(max-width: 980px) 100vw, 42vw"
         />
         <div className="t">

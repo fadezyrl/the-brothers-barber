@@ -1,23 +1,26 @@
 "use client";
 
+import HeroVideo from "@/components/HeroVideo";
 import { useLanguage } from "@/components/LanguageProvider";
-import Photo from "@/components/Photo";
-import { photos, studioShots } from "@/lib/content";
+import { photos, studioInteriorVideo, studioVideo } from "@/lib/content";
 
 export default function Studio() {
   const { copy } = useLanguage();
+  const poster = photos.studioInterior.src;
 
   return (
     <section id="studio">
       <h2>{copy.studioHeading}</h2>
-      {studioShots.map((shot) => (
-        <Photo
-          key={shot}
-          src={photos[shot].src}
-          alt={copy.photos[shot]}
-          sizes="(max-width: 980px) 100vw, 66vw"
-        />
-      ))}
+      <HeroVideo
+        src={studioInteriorVideo}
+        poster={poster}
+        label={copy.studioInteriorVideo}
+      />
+      <HeroVideo
+        src={studioVideo}
+        poster={poster}
+        label={copy.studioVideo}
+      />
     </section>
   );
 }

@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
+import { getBookingLinkProps } from "@/lib/booking";
 import { navLinks } from "@/lib/content";
 
 const compactNavQuery = "(max-width: 980px)";
 
 export default function SiteHeader() {
   const { copy } = useLanguage();
+  const bookingLink = getBookingLinkProps();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -40,8 +43,33 @@ export default function SiteHeader() {
     return () => media.removeEventListener("change", onChange);
   }, []);
 
+  useEffect(() => {
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+
+      if (menuOpen || y <= 8) {
+        setHeaderHidden(false);
+      } else if (delta > 6) {
+        setHeaderHidden(true);
+      } else if (delta < -6) {
+        setHeaderHidden(false);
+      }
+
+      lastY = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
+
   return (
-    <header>
+    <header
+      className={headerHidden ? "nav-hidden" : undefined}
+      onFocusCapture={() => setHeaderHidden(false)}
+    >
       <a
         className="logo"
         href="#hero"
@@ -66,7 +94,7 @@ export default function SiteHeader() {
               {copy.nav[link.key]}
             </a>
           ))}
-          <a className="btn" href="#book" onClick={closeMenu}>
+          <a className="btn" {...bookingLink} onClick={closeMenu}>
             {copy.bookAppointment}
           </a>
         </nav>

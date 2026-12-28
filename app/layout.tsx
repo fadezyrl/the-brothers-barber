@@ -20,7 +20,7 @@ const oswald = Oswald({
 export const metadata: Metadata = {
   title: "The Brothers Barbershop",
   description:
-    "The Brothers Barbershop je berberski kolektiv zasnovan na zanatu, karakteru i zajedničkom učenju.",
+    "The Brothers Barbershop je profesionalna berbernica u Smederevu. Dva brata, jedan standard zanata, od 2004.",
 };
 
 export const viewport: Viewport = {

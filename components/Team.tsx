@@ -14,13 +14,13 @@ export default function Team() {
         className="group"
         src={photos[teamPhoto].src}
         alt={copy.photos[teamPhoto]}
-        sizes="100vw"
+        sizes="(max-width: 980px) 100vw, 480px"
       />
       <div className="people">
         {teamMembers.map((member, index) => (
-          <div key={member.name}>
-            <h3>{member.name}</h3>
-            <p>{copy.teamRoles[index]}</p>
+          <div key={member.id}>
+            <h3>{copy.teamMembers[index].name}</h3>
+            <p>{copy.teamMembers[index].role}</p>
           </div>
         ))}
       </div>
